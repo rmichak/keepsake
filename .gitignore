@@ -1,0 +1,10 @@
+.build/
+build/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+.swiftpm/
+.DS_Store
+
+# Face models are fetched and converted by scripts/setup-models.sh
+Models/

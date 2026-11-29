@@ -1,0 +1,52 @@
+name: Keepsake
+options:
+  bundleIdPrefix: com.michak
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  KeepsakeCore:
+    path: ..
+targets:
+  Keepsake:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+        optional: true
+      - path: ../Models
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: KeepsakeCore
+        product: KeepsakeCore
+      # SwiftUI's VideoPlayer lives in an overlay (_AVKit_SwiftUI) that does not load AVKit itself.
+      # Using only VideoPlayer references no AVKit symbol, so the linker would drop the framework
+      # and the first video opened would abort ("failed to demangle superclass ... AVPlayerView").
+      - sdk: AVKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michak.Keepsake
+        PRODUCT_NAME: Keepsake
+        SWIFT_VERSION: "5"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
+        INFOPLIST_KEY_NSDesktopFolderUsageDescription: Keepsake reads photos from folders you choose. It never changes or deletes them.
+        INFOPLIST_KEY_NSDocumentsFolderUsageDescription: Keepsake reads photos from folders you choose. It never changes or deletes them.
+        INFOPLIST_KEY_NSDownloadsFolderUsageDescription: Keepsake reads photos from folders you choose. It never changes or deletes them.
+        INFOPLIST_KEY_NSRemovableVolumesUsageDescription: Keepsake reads photos from drives you choose and can keep its library on one.
+        INFOPLIST_KEY_NSNetworkVolumesUsageDescription: Keepsake reads photos from network folders you choose.
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Keepsake copies the originals of your photos into its own library. It never changes or deletes anything in Photos.
+        INFOPLIST_KEY_NSFileProviderDomainUsageDescription: Keepsake reads photos from cloud folders you choose, such as OneDrive and Google Drive. It never changes or deletes them.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_STRICT_CONCURRENCY: minimal
+        DEAD_CODE_STRIPPING: YES
