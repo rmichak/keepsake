@@ -6,6 +6,35 @@ what they show and when.
 
 Everything runs on the Mac. No photo is uploaded anywhere.
 
+## Screenshots
+
+*The sample photos are AI-generated and the family in them is fictional.*
+
+**One library, newest first.** Photos from every folder and cloud drive, each kept once.
+
+![The photo library grouped by month](docs/screenshots/photos.jpg)
+
+**Who, where and what in every photo.** Faces are named in place; the panel shows when and
+where it was taken, who is in it and what it shows.
+
+![A photo open with named faces and its details](docs/screenshots/viewer.jpg)
+
+**Recognition that follows children as they grow.** Emma is recognized from age 8 to 23.
+
+![A person's page with faces from 2009 to 2025](docs/screenshots/person-emma.jpg)
+
+**Search in plain words.** The bar under the search field shows how the request was read.
+
+![Search results for Emma, Liam and Chloe together at the beach](docs/screenshots/search-beach.jpg)
+
+**Name a group once.** Unknown faces are grouped by who they look like, ready to be named.
+
+![People, with an unnamed group under Who is this?](docs/screenshots/people.jpg)
+
+**Places, worked out offline** from each photo's location.
+
+![Places list and map](docs/screenshots/places.jpg)
+
 ## Build and install
 
 ```bash
